@@ -1,0 +1,12 @@
+version: '3'
+
+services:
+  vnc-desktop:
+    build: .
+    ports:
+      - "5901:5901"
+    shm_size: '1gb'  # Quan trọng cho hiệu năng GUI
+    volumes:
+      - /tmp/.X11-unix:/tmp/.X11-unix
+    tty: true
+    stdin_open: true
